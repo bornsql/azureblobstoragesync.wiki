@@ -2,6 +2,8 @@ To synchronise your on-premises SQL Server database files with Azure Blob Storag
 
 Additionally, this tool is more effective with smaller SQL Server databases, as there is currently a 1 TB size limit with Azure Blob Storage.
 
+If you have more than one database backing up to the same Container, with the same database name (e.g. different instances), this tool will fail. It is recommended that you back up each instance to a separate Container.
+
 Once you have compiled the assembly, you will have the following files:
 
 - **AzureBlobStorageHelper.dll** _(Library with all the sync and restore methods)_
