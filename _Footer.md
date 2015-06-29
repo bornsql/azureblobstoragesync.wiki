@@ -1,0 +1,1 @@
+Copyright (c) Randolph West (BornSQL.ca).
