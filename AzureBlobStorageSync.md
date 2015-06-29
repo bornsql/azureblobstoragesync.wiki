@@ -10,6 +10,6 @@ Once you have compiled the assembly, you will have the following files:
 - **AzureBlobStorageSync.exe** _(Command-line executable that runs the sync)_
 - **AzureBlobStorageSync.exe.config** _(Configuration file for the command-line executable)_
 - **connections.config** _(Configuration file containing the Azure Storage Primary Access Key)_
-- **Microsoft.Windows.Azure.Storage.dll** _(Azure Storage Library, via NuGet))_
+- **Microsoft.Windows.Azure.Storage.dll** _(Azure Storage Library, via NuGet)_
 
 The command-line executable relies on the [_AzureBlobStorageSync.exe.config_](https://github.com/bornsql/azureblobstoragesync/wiki/AzureBlobStorageSync.exe.config) file for its settings.
