@@ -8,6 +8,7 @@ The **AzureBlobStorageRestore.exe.config** file includes a user-configurable sec
         <add key="DatabaseRestoredName" value="ABSR_name_of_database_to_restore" />
         <add key="DatabaseRestoredFilePrefix" value="_ABSR_" />
         <add key="DatabaseRestoredPath" value="C:\Temp" />
+		<add key="DownloadFilesFromAzure" value="False" />
         <add key="LocalPath" value="C:\SQLData\Backup" />
         <add key="RestoreScriptFile" value="C:\Temp\ABSRestore_{%%DATABASE%%}_{%%MASK%%}.sql" />
         <add key="RestoreScriptMask" value="yyyyMMdd_HHmmss" />
@@ -62,6 +63,12 @@ It is recommended to leave this value as-is.
 The location of the restored data and log files, once the database has been restored.
 
 There is no way to know, without viewing the file header of the full backup file, how many data files are being restored. Therefore, please ensure that this path contains sufficient space to restore the backup.
+
+###DownloadFilesFromAzure
+
+This is a boolean setting which, if `True`, will download all files from the Azure Blob Storage Container that do not exist on the local storage path, as specified in _LocalPath_.
+
+This setting is useful when migrating to a new server, to allow downloading the entire Container's contents.
 
 ###LocalPath
 

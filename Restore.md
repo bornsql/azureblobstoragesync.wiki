@@ -21,3 +21,5 @@ The command-line executable relies on the [_AzureBlobStorageRestore.exe.config_]
 This tool can be run manually in the case of emergency, or as part of a process to test database backups.
 
 As long as the working directory is set correctly, and that all requisite files are in that working directory, the testing process can be scripted in almost any manner, because the name of the generated restore script is fully customisable.
+
+Files will download from smallest to largest. A file is downloaded even if the local version exists, if the sizes do not match.
