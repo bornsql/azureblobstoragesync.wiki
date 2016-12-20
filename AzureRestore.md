@@ -8,13 +8,14 @@ If you have more than one database backing up to the same Container, with the sa
 
 Once you have compiled the assembly, you will have the following files:
 
-- **AzureBlobStorageHelper.dll** _(Library with all the sync and restore methods)_
 - **AzureBlobStorageRestore.exe** _(Command-line executable that runs the restore)_
 - **AzureBlobStorageRestore.exe.config** _(Configuration file for the command-line executable)_
 - **connections.config** _(Configuration file containing the Azure Storage Primary Access Key)_
+- **Microsoft.Azure.KeyVault.Core.dll** _(Azure Keyvault Storage Library, via NuGet)_
 - **Microsoft.Windows.Azure.Storage.dll** _(Azure Storage Library, via NuGet)_
+- **RemoteStorageHelper.dll** _(Library with all the sync and restore methods)_
 
-The command-line executable relies on the [_AzureBlobStorageRestore.exe.config_](https://github.com/bornsql/azureblobstoragesync/wiki/Restore-Configuration) file for its settings.
+The command-line executable relies on the [_AzureBlobStorageRestore.exe.config_][1] file for its settings.
 
 ###How?
 
@@ -22,4 +23,6 @@ This tool can be run manually in the case of emergency, or as part of a process 
 
 As long as the working directory is set correctly, and that all requisite files are in that working directory, the testing process can be scripted in almost any manner, because the name of the generated restore script is fully customisable.
 
-Files will download from smallest to largest. A file is downloaded even if the local version exists, if the sizes do not match.
+Files will download from smallest to largest, or in alphabetical order. A file is downloaded even if the local version exists, if the sizes do not match.
+
+[1]:	https://github.com/bornsql/azureblobstoragesync/wiki/AzureRestore-Configuration

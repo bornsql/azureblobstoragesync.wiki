@@ -1,17 +1,20 @@
 The **AzureBlobStorageRestore.exe.config** file includes a user-configurable section called `<appSettings>`, which looks similar to this:
 
     <appSettings>
-        <add key="Container" value="name_of_container" />
-        <add key="DumpFileList" value="True" />
-        <add key="DumpFile" value="C:\Temp\AzureBlobStorageDumpFile.txt" />
-        <add key="DatabaseToRestore" value="name_of_database_to_restore" />
-        <add key="DatabaseRestoredName" value="ABSR_name_of_database_to_restore" />
-        <add key="DatabaseRestoredFilePrefix" value="_ABSR_" />
-        <add key="DatabaseRestoredPath" value="C:\Temp" />
-		<add key="DownloadFilesFromAzure" value="False" />
-        <add key="LocalPath" value="C:\SQLData\Backup" />
-        <add key="RestoreScriptFile" value="C:\Temp\ABSRestore_{%%DATABASE%%}_{%%MASK%%}.sql" />
-        <add key="RestoreScriptMask" value="yyyyMMdd_HHmmss" />
+		<add key="Container" value="name_of_container" />
+		<add key="DumpFileList" value="False" />
+		<add key="DumpFile" value="C:\Temp\AzureBlobStorageDumpFile.txt" />
+		<add key="DatabaseToRestore" value="name_of_database_to_restore" />
+		<add key="DatabaseRestoredName" value="ABSR_name_of_database_to_restore" />
+		<add key="DatabaseRestoredFilePrefix" value="_ABSR_" />
+		<add key="DatabaseRestoredPath" value="C:\Temp" />
+		<add key="ItemSortOrder" value="Name" />
+		<add key="FetchFilesFromRemoteStorage" value="False" />
+		<add key="LocalPath" value="C:\SQLData\Backup" />
+		<add key="RestoreScriptFile" value="C:\Temp\ABSRestore_{%%DATABASE%%}_{%%MASK%%}.sql" />
+		<add key="RestoreScriptMask" value="yyyyMMdd_HHmmss" />
+		<add key="StopAtDateTime" value="20161130_143109" />
+		<add key="StopAtEnabled" value="False" />
     </appSettings>
 
 ###Container
@@ -20,7 +23,7 @@ This is the name of the Azure Blob Storage Container you create in the Azure Por
 
 ###DumpFileList
 
-To see a list of all files stored in the Azure Blob Storage Container, without having to download anything, set this value to `True`, and make sure the `DumpFile` setting contains a valid value.
+To see a list of all files stored in Remote Storage, without having to download anything, set this value to `True`, and make sure the `DumpFile` setting contains a valid value.
 
 If this value is set to `True`, the Restore tool will save the list of files to the text file specified in the `DumpFile` value and then quit, without downloading any files or creating a restore script.
 
@@ -28,15 +31,15 @@ If this value is set to `False`, the Restore tool will ignore the value in `Dump
 
 ###DumpFile
 
-This is the location for a text file to be created, containing a list of all files stored in the Azure Blob Storage Container. This value will also accept a UNC path. This value will be ignored if the `DumpFileList` value is `False`.
+This is the location for a text file to be created, containing a list of all files stored in Remote Storage. This value will also accept a UNC path. This value will be ignored if the `DumpFileList` value is `False`.
 
 ###DatabaseToRestore
 
-This is the name of the database you are restoring from Azure Blob Storage. Do not escape the name with quoted identifiers. For example, if your database is called `MyBackup`, use `MyBackup` in this value, and not `[MyBackup]`.
+This is the name of the database you are restoring from Remote Storage. Do not escape the name with quoted identifiers. For example, if your database is called `MyBackup`, use `MyBackup` in this value, and not `[MyBackup]`.
 
 The Restore tool will iterate through every file in the Container, searching for file names containing this value.
 
-If you have used [Ola Hallengren's Maintenance Solution](https://ola.hallengren.com/) to create your backups, these files will be parsed easily.
+If you have used [Ola Hallengren's Maintenance Solution][1] to create your backups, these files will be parsed easily.
 
 ###DatabaseRestoredName
 
@@ -64,7 +67,11 @@ The location of the restored data and log files, once the database has been rest
 
 There is no way to know, without viewing the file header of the full backup file, how many data files are being restored. Therefore, please ensure that this path contains sufficient space to restore the backup.
 
-###DownloadFilesFromAzure
+###ItemSortOrder
+
+This allows a choice between fetching files from Remote Storage in alphabetical order (`"Name"`), or from smallest to largest (`"Size"`).
+
+###FetchFilesFromRemoteStorage
 
 This is a boolean setting which, if `True`, will download all files from the Azure Blob Storage Container that do not exist on the local storage path, as specified in _LocalPath_.
 
@@ -91,3 +98,17 @@ Because there is no way to know how many data and log files are contained in a S
 This value is used by the `RestoreScriptFile` setting, to create the name of the file using the provided naming convention.
 
 It is recommended to leave this value as-is.
+
+###StopAtEnabled
+
+This is a boolean setting which, if `True`, will require a value in the _StopAtDateTime_ setting to be configured.
+
+When `True`, the T-SQL Restore Script will include the `STOPAT` parameter, allowing an exact point-in-time database recovery.
+
+Any transaction log files that are dated after the _StopAtDateTime_ value, will not be downloaded, which could save bandwidth and time.
+
+###StopAtDateTime
+
+A value in the same format as the _RestoreScriptMask_, this will be used if _StopAtEnabled_ is set to `True`.
+
+[1]:	https://ola.hallengren.com/
