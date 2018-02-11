@@ -1,4 +1,4 @@
-###What?
+### What?
 
 When restoring your on-premises SQL Server database files from a UNC path, you need to know the path, a username and password to connect to the UNC path, and the name of the database.
 
@@ -15,7 +15,7 @@ Once you have compiled the assembly, you will have the following files:
 
 The command-line executable relies on the [_FileStorageRestore.exe.config_][1] file for its settings.
 
-###How?
+### How?
 
 This tool can be run manually in the case of emergency, or as part of a process to test database backups.
 
