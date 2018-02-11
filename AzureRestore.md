@@ -1,4 +1,4 @@
-###What?
+### What?
 
 When restoring your on-premises SQL Server database files from Azure Blob Storage, you need to know your Azure Storage account details, the Container where the files are stored, and the name of the database.
 
@@ -17,7 +17,7 @@ Once you have compiled the assembly, you will have the following files:
 
 The command-line executable relies on the [_AzureBlobStorageRestore.exe.config_][1] file for its settings.
 
-###How?
+### How?
 
 This tool can be run manually in the case of emergency, or as part of a process to test database backups.
 
